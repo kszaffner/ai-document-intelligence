@@ -14,6 +14,8 @@ export const envSchema = z.object({
   AI_TIMEOUT: z.coerce.number().int().positive().max(120000).default(30000),
 
   AI_MAX_TOKENS: z.coerce.number().int().positive().default(2048),
+
+  AI_TEST_MAX_TOKENS: z.coerce.number().int().positive().default(256),
 });
 
 export type Env = z.infer<typeof envSchema>;
